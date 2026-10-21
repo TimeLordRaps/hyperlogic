@@ -1,0 +1,329 @@
+-- P0_shadow_ground.hm
+-- Layer P0: Paradoxes
+-- hyperlogic | the ground of derivation
+--
+-- THE SHADOW GROUND. Where contradictions are not errors, but generators.
+--
+-- Imports: nothing. Cites L0_triangle.hm throughout.
+--
+-- P0 is L0 read from the one point where L0's own gap closes. The gate is
+-- one-way: results flow INTO P0 and none flow back out. A P0 result is
+-- permanently FRAME.
+--
+-- THIS LAYER WRAPS ONE LAYER. hyperlogic has no L1, L2 or L3. Everything below
+-- is about L0_triangle.hm alone, and the word "layers" is not used loosely to
+-- suggest otherwise. If L1 arrives, this file is incomplete by exactly that
+-- much.
+--
+-- WHAT L0 ALREADY SAID, AND WHY IT IS THE ENTRY CONDITION. The close of
+-- log-advances names the gap outright:
+--
+--   "Two signs can share a context yet still advance past one another, which is
+--    exactly the case for turn(closure) and closure ... That gap is where every
+--    nontrivial derivation lives. A field in which the two coincided would have
+--    derivations that never got anywhere."   (L0_triangle.hm:247)
+--
+-- That is this field's version of a pair that is similar and not identical, in
+-- the field's own vocabulary, with its witness already supplied by ax-stay and
+-- ax-advance. Hyperlogic did not need P0 to find its opposition condition. It
+-- needed P0 to notice that the condition has a second solution.
+--
+-- THE SECOND SOLUTION IS ALREADY BUILT AND ALREADY CHECKED. `collapsed_model`
+-- (src/hyperlogic/models.py:105) has one sign, its own turn, with all three
+-- relations read as the single pair (closure, closure). It satisfies ALL FOUR
+-- AXIOMS. nd-two-signs-from-axioms-alone says exactly what goes wrong: it "lets
+-- a sign advance past itself while being interderivable with itself." The gap
+-- has closed, and every axiom survived the closing.
+--
+-- SO THE BARRIER IN THIS FIELD IS NOT THE AXIOMS. IT IS THE CLOSES. This is not
+-- a restatement of the hypermath P0 draft, which bars its fixed point
+-- arithmetically by an argument that does not survive checking (GC-P0-4), and
+-- it is not hyperethics', which bars it by displacement. Three fields, three
+-- different barriers, one shape -- and of the three, two are field-local and
+-- checkable and one is broken. Whether the shared shape is a family result or
+-- three coincidences is not settled here.
+--
+-- Status: FRAME, irreducibly and by construction. Nothing here is FORM.
+--         Sections: I entry, II kinds, III axioms (3), IV derives (3),
+--         V non-derives (explicit), VI graduation criteria.
+--
+-- Checked status: PARTIALLY, and in an unusual way. The central object of this
+-- layer -- the collapsed structure -- is already an executable model in this
+-- repository and is already in the MODELS tuple, so the one thing P0 most needs
+-- to exhibit is the one thing hyperlogic had before P0 existed. Everything else
+-- here is unchecked. GC-P0-1 records what that would even mean.
+-- =============================================================================
+
+
+-- =============================================================================
+-- SECTION I: THE ENTRY CONDITION
+-- One condition, two solutions. The second is the layer.
+-- =============================================================================
+
+-- A pair (x, y) of signs satisfies the OPPOSITION when
+--
+--   shares-context(x, y)          -- the weakest relation holds
+--   not interderivable(x, y)      -- the strongest does not
+--
+-- SOLUTION ONE, THE ORDINARY CASE: x := turn(closure), y := closure. ax-stay
+-- gives the first conjunct through the close of log-derives; ax-advance gives
+-- the second through the close of log-advances. L0 calls this gap the place
+-- where every nontrivial derivation lives, and it is right.
+--
+-- SOLUTION TWO, THE DEGENERATE CASE: x := y := closure, in a carrier with one
+-- member. Here `shares-context` still holds -- everything shares a context with
+-- itself -- and `interderivable` ALSO holds, so the opposition is not satisfied
+-- and the pair does not enter by this route. It enters by the other one:
+--
+--   log-advances(closure, closure)     -- ax-advance, since turn(closure) = closure
+--   interderivable(closure, closure)   -- the single pair, reflexively
+--
+-- and the close log-advances-as-not-interderivable says these cannot both hold.
+-- The axioms permit what the close forbids.
+--
+-- P0 IS THE FIELD READ WITH ITS OPAQUE PREDICATES LEFT OPEN. That is the whole
+-- definition. L0 has four axioms over three opaque predicates and then closes
+-- them in Section VI; the closing is what rules out the degenerate structure,
+-- and P0 is what is there before the closing. Nothing is added to enter this
+-- layer. Something is withheld.
+
+
+-- =============================================================================
+-- SECTION II: KINDS
+-- Two. Both FRAME by construction.
+-- =============================================================================
+
+kind ShadowSign
+    -- A sign whose relational readings are consistent with the four axioms and
+    -- inconsistent with at least one Section VI close. `closure` in the
+    -- collapsed carrier is the reference instance and, as of this writing, the
+    -- only one exhibited.
+
+kind CloseDebt
+    -- What a ShadowSign owes: the specific close it violates, named. A
+    -- ShadowSign with no CloseDebt is not a paradox, it is a model, and
+    -- hyperlogic already has three of those.
+
+
+-- =============================================================================
+-- SECTION III: AXIOMS
+-- Three. Each records what its own removal costs.
+-- =============================================================================
+
+axiom ax-p0-no-return:
+    -- THE ONE-WAY GATE. No ShadowSign yields a derivation in L0.
+    -- Without it: the collapsed structure becomes a source of theorems about
+    -- signs, and since it satisfies every axiom while collapsing every
+    -- distinction, it would yield all of them. A layer that proves everything
+    -- is the one failure mode a logic package cannot survive.
+    for-all s :: ShadowSign, for-all c :: Claim:
+        not derives(s, c)
+
+axiom ax-debt-generation:
+    -- Every ShadowSign carries a named CloseDebt.
+    -- Without it: "the axioms permit this" becomes sayable without saying what
+    -- rules it out, and the layer stops being auditable against Section VI.
+    for-all s :: ShadowSign:
+        exists d :: CloseDebt where owes(s, d)
+
+axiom ax-closure-is-shadow:
+    -- THE FIXED POINT OF THIS LAYER. The closure, in the collapsed carrier, is
+    -- a ShadowSign owing the log-advances close.
+    -- Without it: P0 has an entry condition and nothing that satisfies it, and
+    -- the collapsed model goes back to being a countermodel with no account of
+    -- what it is a model OF.
+    owes(closure, debt-log-advances)
+
+
+-- =============================================================================
+-- SECTION IV: DERIVES
+-- Three claims about the TEXT of L0 and its package, mechanically checkable
+-- against them, which is weaker and more honest than an executable derive.
+-- =============================================================================
+
+derive d-period-one-is-inhabited:
+    -- THE RESULT THAT BREAKS THE FAMILY-WIDE STORY.
+    -- step 1: ax-triangle gives log-returns(turn(turn(turn(x))), x) for every
+    --         sign. The circuit closes at THREE turns.
+    -- step 2: ax-closure-self gives log-returns(turn(closure), closure). The
+    --         circuit closes at ONE turn, for the closure.
+    -- step 3: both are axioms of L0. Neither is a countermodel, a conjecture or
+    --         a degenerate reading. Period 1 is asserted, in the foundation,
+    --         about the field's own irreducible.
+    -- CONCLUSION: hyperlogic contains a period-1 return inside L0, by axiom.
+    -- WHY IT MATTERS: the recovered hypermath P0 draft
+    -- (an unpublished precursor tree, not in any published repository) rests its
+    -- entire separation of P0 from L0-L3 on period 1 being ARITHMETICALLY
+    -- FORBIDDEN in the L-layers -- a return-length semigroup that omits 1.
+    -- THAT BARRIER WAS MEASURED ON 2026-09-21 AND IS BROKEN. GC-P0-4 carries
+    -- the finding, and a reader should go there before treating the citation
+    -- above as something they can follow. The short form: live hypermath does
+    -- not forbid period 1, it ADMITS it, and its own Lean development records
+    -- that a period-1 fixed point makes the cycle certificate FREE.
+    -- Hyperlogic is therefore not the odd field out. It is the field that
+    -- states the same thing most plainly.
+    -- STATUS: FRAME. This is a claim about two axioms in one file, verified by
+    -- reading on 2026-09-21.
+    log-returns(turn(closure), closure)
+
+derive d-the-barrier-is-the-close:
+    -- WHY collapsed_model IS EXCLUDED, stated precisely.
+    -- step 1: nd-two-signs-from-axioms-alone enumerates all four axioms against
+    --         the one-member carrier and finds every one satisfied.
+    -- step 2: it then locates the failure: d-two-signs "needs the Section VI
+    --         close of log-advances, which this structure violates."
+    -- step 3: therefore no axiom excludes the degenerate structure, and one
+    --         close does.
+    -- CONCLUSION: the boundary between hyperlogic and its shadow is drawn by the
+    -- closing of an opaque predicate, not by an axiom. A reader who deletes
+    -- Section VI does not get a weaker hyperlogic; they get P0.
+    -- STATUS: FRAME, but step 1 and step 2 are quotations from L0 and step 3 is
+    -- their conjunction, so this is as close to checkable as this layer gets.
+    excluded-by(collapsed-carrier, close-log-advances)
+
+derive d-the-gap-is-the-field:
+    -- WHAT IS AT STAKE, in L0's own words rather than P0's.
+    -- step 1: L0 says a field in which shares-context and interderivable
+    --         coincided "would have derivations that never got anywhere."
+    -- step 2: the collapsed carrier is exactly that field: one sign, all three
+    --         relations reading as one pair, so the three-relation ladder has
+    --         collapsed to a point.
+    -- step 3: so L0's remark about a hypothetical degenerate field is a
+    --         description of a structure that the same package ships and tests.
+    -- CONCLUSION: hyperlogic already knew what its shadow looked like and had
+    -- built it, and recorded the fact in two places that do not cite each other
+    -- -- a close in Section VI and a non-derive in Section VIII. Relating them
+    -- is the only thing this derive does. That is a smaller contribution than a
+    -- new layer usually claims and it is the honest size of it.
+    -- STATUS: FRAME.
+    collapses-to-point(collapsed-carrier, relation-ladder)
+
+
+-- =============================================================================
+-- SECTION V: NON-DERIVES
+-- What this layer does not give.
+-- =============================================================================
+
+non-derive nd-p0-repairs-the-closes:
+    -- NOT derivable: that the Section VI closes are wrong, or that
+    -- log-advances should have been grounded at a weaker relation. L0 argues
+    -- for the strongest-relation grounding and the argument stands. P0 records
+    -- what the choice costs; it does not reverse it.
+
+non-derive nd-p0-decides-gc2:
+    -- NOT derivable: that Sign and Claim are independent of hypermath's Form and
+    -- Prop. GC-2 is the load-bearing open problem of this package and nothing
+    -- here touches it. A shadow layer that appeared to settle the parent
+    -- field's hardest question would be evidence against itself.
+
+non-derive nd-p0-from-the-gate:
+    -- NOT derivable: that `open nd-the-gate` is a P0 object. It is a sequencing
+    -- decision -- material stays in hypermath until GC-4 discharges -- not a
+    -- paradox, and the two kinds of `open` should not be conflated because both
+    -- are unfinished. Hyperethics' open IS a paradox and is homed in its P0;
+    -- this one is not and stays where it is.
+
+non-derive nd-p0-shadows-hypermath:
+    -- NOT derivable: that this layer instantiates hypermath's P0. Entry
+    -- conditions, fixed points and barriers all differ. Anything asserting a
+    -- single P0 theory across fields is a combination claim and belongs in
+    -- metamathethicology, per the placement rule: a field states its own
+    -- subject once.
+
+
+-- =============================================================================
+-- SECTION VI: GRADUATION CRITERIA
+-- Named, not discharged.
+-- =============================================================================
+
+-- GC-P0-1: WHAT WOULD CHECK A LAYER WHOSE RESULTS ARE ALL FRAME. Hyperlogic's
+--       L0 is checked by finite sign models. P0's claims are about the source
+--       text of L0 and about which structures its closes exclude. Those are
+--       checkable -- by a different kind of executor than the one this package
+--       has. Not built, not designed, not decided.
+--
+-- GC-P0-2: ONE SHADOW SIGN IS NOT A THEORY. `closure` in the collapsed carrier
+--       is the only exhibited ShadowSign. A layer with one instance of its
+--       central kind is a worked example wearing the grammar of a field. A
+--       second, structurally different ShadowSign would be evidence the kind is
+--       real; none has been found and none has been looked for systematically.
+--
+-- GC-P0-3: ax-closure-is-shadow NAMES A DEBT THAT NO FILE DEFINES.
+--       `debt-log-advances` appears here and nowhere else in this repository.
+--       Until CloseDebt has more than one inhabitant and a way to tell them
+--       apart, ax-debt-generation is satisfiable by a constant and is therefore
+--       a constraint that cannot fail. This repository's own standard says a
+--       constraint that cannot fail is not being checked, and this one is not.
+--
+-- GC-P0-4: THE CROSS-REPO CITATION IN d-period-one-is-inhabited DOES NOT
+--       RESOLVE, AND ax-closure-self MAY STILL BE A DEFECT. Two findings, and
+--       the first is the one a reader hits.
+--       MEASURED 2026-09-21 BY TWO INDEPENDENT AUDITS. VERDICT: BROKEN.
+--       Not stale, not merely unreachable. Broken, and inverted.
+--         - THE AUDIT IS STATED ONCE, IN hypermath, AND CITED HERE.
+--           Five independent failures of the arithmetic barrier are set out in
+--           hypermath/P0_STATUS.md, that repository's written refusal of a P0
+--           layer. The draft was honest when written and its references hit
+--           exactly in the precursor tree: this is rot, not fabrication.
+--           Being a statement about hypermath's own barrier it is not restated
+--           here. It WAS restated here, verbatim, until 2026-09-21, and the
+--           copy had already drifted from the source it copied.
+--         - WHAT TRANSFERS IS THE VERDICT, NOT THE ARGUMENT. hyperlogic may
+--           take the fact that hypermath declines the arithmetic barrier. It
+--           may not take the barrier: an imported barrier is a category error,
+--           and ax-closure-self is hyperlogic's own to answer for.
+--       WHAT THIS FILE OWES: d-period-one-is-inhabited poses a contrast with a
+--       hypermath result that live hypermath does not contain and whose
+--       supports it machine-refutes. The contrast survives -- hyperlogic does
+--       inhabit period 1 -- but the citation must stop implying that a reader
+--       can go and check the other side of it.
+--       SECOND, AND INDEPENDENT: should this field's irreducible have a
+--       one-step return at all, or is ax-triangle alone the intended orbit
+--       structure and ax-closure-self a convenience? Under the second reading
+--       the closure is period 3 like every other sign and this layer's fixed
+--       point moves. NOT SETTLED. ax-closure-self's own commentary says
+--       removing it costs d-two-signs its step-1 witness, which is an argument
+--       for keeping it and not an argument that period 1 was intended.
+--
+-- GC-P0-5: NOTHING HERE IS TRANSLATED. No Python module, no test, no manifest
+--       entry, no parity check against L0. Every other artifact in this
+--       repository is executable. This one is prose in the shape of a layer,
+--       and the difference should stay conspicuous.
+--
+-- GC-P0-6: ax-p0-no-return CANNOT FAIL, AND THAT IS THIS FAMILY'S OWN STANDARD
+--       LANDING ON THE LAYER THAT EXISTS TO NOTICE SUCH THINGS.
+--       The axiom says no shadow object derives an object of the parent field.
+--       The two are DIFFERENT KINDS, declared so in Section II, and `derives`
+--       relates objects of one kind. So the forbidden statement is not false --
+--       it is a sorting error, and no structure can make it true. The barrier
+--       is already carried by the kind declaration, and the axiom restates it
+--       in a form that looks like a constraint and is not one.
+--       A CONSTRAINT THAT CANNOT FAIL IS NOT BEING CHECKED. That standard is
+--       this family's, it is cited in this file, and it applies to this file.
+--       Two readings, not equally good:
+--         (a) the sortal barrier IS the barrier, and ax-p0-no-return should be
+--             demoted from an axiom to a reading instruction. Honest, and it
+--             costs the layer an axiom.
+--         (b) the shadow kind should not be a separate kind. Make it a
+--             PREDICATE on the parent carrier, and then the forbidden statement
+--             is well-formed, the axiom can fail, and stating it is worth
+--             something. Stronger, and it is a redesign of Section II.
+--       NOT DECIDED. The observation is due to an independent audit, on
+--       2026-09-21, of an unpublished ancestor tree -- the origin of the P0
+--       idea, deliberately not named here because it has no public remote and
+--       may be deleted -- which reached it by asking whether
+--       unrepresentability is a better barrier than a no-return axiom and found
+--       that in the presence of a sortal barrier the axiom is the thing that
+--       cannot fail. Recorded the day the file was written rather than found
+--       later by a reader, which is the only part of this that went well.
+--       CANONICAL OWNER, ADDED 2026-09-21. The general form of this
+--       observation -- that a sortal barrier already carries what a no-return
+--       axiom claims to carry, so the axiom cannot fail -- is stated in
+--       metamathethicology/p0_barrier.hm Section V, which also records at
+--       GC-P0X-3 that it is OPEN in both P0 layers with two named repairs and
+--       neither applied. That file states outright that leaving it standing in
+--       both places is deliberate and not an oversight, so this paragraph is
+--       not collapsed into a citation. It is hyperlogic's own application of the
+--       argument. The pointer exists because the paragraph is word-for-word
+--       identical in the sibling layer: correct the general argument there,
+--       and it is owed here too.

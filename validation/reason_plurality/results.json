@@ -1,0 +1,173 @@
+{
+  "assumptions": [
+    "Counted tokens denote distinct ground units; this is not inferred from names.",
+    "All subset interventions are meaningful within a fixed background and rule.",
+    "Unknown outcomes are not false; impossible interventions are outside this frame."
+  ],
+  "census": {
+    "FAILS_IN_FRAME": 130,
+    "HOLDS_IN_FRAME": 9,
+    "NOT_APPLICABLE": 139,
+    "tables": 278
+  },
+  "census_scope": "All Boolean tables on zero through three ground tokens; all-active actual context.",
+  "claim": "At least two grounds in every sufficient subcontext of the actual context.",
+  "classification": "FRAME",
+  "examples": {
+    "alternative_pairs": {
+      "actual_mask": 15,
+      "confirmed_minimal_supports": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "grounds": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "individually_necessary_at_actual": [],
+      "outcomes_by_mask": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "plurality": "HOLDS_IN_FRAME",
+      "unknown_removals": []
+    },
+    "alternative_singles": {
+      "actual_mask": 3,
+      "confirmed_minimal_supports": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ]
+      ],
+      "grounds": [
+        "a",
+        "b"
+      ],
+      "individually_necessary_at_actual": [],
+      "outcomes_by_mask": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "plurality": "FAILS_IN_FRAME",
+      "unknown_removals": []
+    },
+    "joint_pair": {
+      "actual_mask": 3,
+      "confirmed_minimal_supports": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "grounds": [
+        "a",
+        "b"
+      ],
+      "individually_necessary_at_actual": [
+        "a",
+        "b"
+      ],
+      "outcomes_by_mask": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "plurality": "HOLDS_IN_FRAME",
+      "unknown_removals": []
+    },
+    "nonmonotone": {
+      "actual_mask": 3,
+      "confirmed_minimal_supports": [
+        []
+      ],
+      "grounds": [
+        "a",
+        "b"
+      ],
+      "individually_necessary_at_actual": [
+        "a",
+        "b"
+      ],
+      "outcomes_by_mask": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "plurality": "FAILS_IN_FRAME",
+      "unknown_removals": []
+    },
+    "one_ground": {
+      "actual_mask": 1,
+      "confirmed_minimal_supports": [
+        [
+          "a"
+        ]
+      ],
+      "grounds": [
+        "a"
+      ],
+      "individually_necessary_at_actual": [
+        "a"
+      ],
+      "outcomes_by_mask": [
+        false,
+        true
+      ],
+      "plurality": "FAILS_IN_FRAME",
+      "unknown_removals": []
+    },
+    "unknown_counterfactual": {
+      "actual_mask": 3,
+      "confirmed_minimal_supports": [],
+      "grounds": [
+        "a",
+        "b"
+      ],
+      "individually_necessary_at_actual": [
+        "a"
+      ],
+      "outcomes_by_mask": [
+        false,
+        null,
+        false,
+        true
+      ],
+      "plurality": "UNKNOWN",
+      "unknown_removals": [
+        "b"
+      ]
+    }
+  },
+  "native_derivation": "NOT_ESTABLISHED",
+  "universal_existence_claim": "UNKNOWN",
+  "unrestricted_frame_implication": "REFUTED_BY_ONE_GROUND_COUNTERMODEL"
+}

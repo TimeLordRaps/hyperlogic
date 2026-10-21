@@ -1,0 +1,252 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.8, pytest-9.1.1, pluggy-1.6.0 -- .\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: .
+configfile: pyproject.toml
+testpaths: tests
+plugins: timeout-2.4.0
+timeout: 30.0s
+timeout method: thread
+timeout func_only: False
+collecting ... collected 82 items
+
+tests/test_models.py::test_every_canonical_structure_is_a_model_of_the_axioms PASSED
+tests/test_models.py::test_each_independence_structure_fails_exactly_its_own_axiom PASSED
+tests/test_models.py::test_the_independence_structures_cover_every_axiom_once PASSED
+tests/test_models.py::test_ax_closure_self_is_not_implied_by_the_universal_axioms PASSED
+tests/test_models.py::test_ax_triangle_can_fail_while_the_closure_still_returns PASSED
+tests/test_models.py::test_the_minimal_model_has_the_three_registers PASSED
+tests/test_models.py::test_the_collapsed_model_has_one_sign_and_fails_only_d_two_signs PASSED
+tests/test_models.py::test_the_structures_are_immutable_and_hashable PASSED
+tests/test_models.py::test_the_minimal_model_reads_shares_context_reflexively_where_declared PASSED
+tests/test_models.py::test_the_separating_structure_models_the_axioms PASSED
+tests/test_models.py::test_the_separating_structure_has_a_sign_outside_the_circuit PASSED
+tests/test_models.py::test_every_derive_holds_in_the_separating_structure PASSED
+tests/test_reason_plurality.py::test_one_ground_is_a_countermodel_even_without_spontaneous_outcome PASSED
+tests/test_reason_plurality.py::test_conjunction_requires_two_but_disjunction_has_two_alternatives PASSED
+tests/test_reason_plurality.py::test_alternative_pairs_need_two_jointly_but_none_individually PASSED
+tests/test_reason_plurality.py::test_unknown_counterfactual_is_not_a_negative_outcome PASSED
+tests/test_reason_plurality.py::test_absent_or_unknown_actual_outcome_is_not_vacuous_success PASSED
+tests/test_reason_plurality.py::test_nonmonotone_context_separates_actual_necessity_from_minimum_support PASSED
+tests/test_reason_plurality.py::test_only_subsets_of_actual_context_are_counted PASSED
+tests/test_reason_plurality.py::test_malformed_frames_are_rejected[args0] PASSED
+tests/test_reason_plurality.py::test_malformed_frames_are_rejected[args1] PASSED
+tests/test_reason_plurality.py::test_malformed_frames_are_rejected[args2] PASSED
+tests/test_reason_plurality.py::test_malformed_frames_are_rejected[args3] PASSED
+tests/test_reason_plurality.py::test_malformed_frames_are_rejected[args4] PASSED
+tests/test_reason_plurality.py::test_malformed_frames_are_rejected[args5] PASSED
+tests/test_reason_plurality.py::test_exhaustive_complete_tables_match_independent_set_oracle PASSED
+tests/test_reason_plurality.py::test_partial_tables_agree_with_all_boolean_completions PASSED
+tests/test_reason_plurality.py::test_monotone_supports_contain_every_actually_necessary_ground PASSED
+tests/test_reason_plurality.py::test_bundling_two_units_preserves_only_selected_observations_not_interventions PASSED
+tests/test_reason_plurality.py::test_renaming_distinct_ground_units_preserves_cardinality PASSED
+tests/test_relations.py::test_all_three_closes_hold_in_the_minimal_model PASSED
+tests/test_relations.py::test_the_close_names_match_the_checkers_in_order PASSED
+tests/test_relations.py::test_the_gap_between_the_weakest_and_strongest_relation PASSED
+tests/test_relations.py::test_the_relations_are_declared_weakest_first PASSED
+tests/test_relations.py::test_the_strength_order_is_checked_and_not_merely_declared PASSED
+tests/test_relations.py::test_same_conclusion_discards_the_route PASSED
+tests/test_relations.py::test_shares_context_is_symmetric_by_construction PASSED
+tests/test_relations.py::test_shares_context_is_reflexive_on_reachable_signs PASSED
+tests/test_relations.py::test_shares_context_is_not_transitive_in_general PASSED
+tests/test_relations.py::test_the_collapsed_model_satisfies_the_axioms_and_violates_a_close PASSED
+tests/test_relations.py::test_the_violated_close_names_its_witness PASSED
+tests/test_relations.py::test_holds_dispatches_to_each_relation PASSED
+tests/test_relations.py::test_holds_rejects_a_string_in_place_of_a_relation PASSED
+tests/test_relations.py::test_stronger_than_rejects_a_string_in_place_of_a_relation PASSED
+tests/test_relations.py::test_an_unknown_sign_is_rejected_rather_than_reported_false PASSED
+tests/test_relations.py::test_same_conclusion_does_not_imply_interderivable PASSED
+tests/test_relations.py::test_the_minimal_circuit_cannot_witness_that_strictness PASSED
+tests/test_relations.py::test_all_three_closes_hold_in_the_separating_structure PASSED
+tests/test_relations.py::test_the_strength_order_holds_in_the_separating_structure PASSED
+tests/test_report.py::test_the_report_runs_clean hyperlogic L0 triangle -- shape, matter, reading
+========================================================================
+
+IRREDUCIBLE      closure: the sign whose shape, matter and reading coincide
+SOLE OPERATION   turn: advance one edge around the triangle
+PERIOD           three. hypermath's ax-box closes at two.
+
+AXIOMS AND DERIVES, checked against each model of the axioms
+------------------------------------------------------------------------
+model 'minimal' (3 signs)
+  ax-advance                                   HOLDS_IN_MODEL
+  ax-stay                                      HOLDS_IN_MODEL
+  ax-triangle                                  HOLDS_IN_MODEL
+  ax-closure-self                              HOLDS_IN_MODEL
+  d-turn-advances                              HOLDS_IN_MODEL
+  d-turn-stays                                 HOLDS_IN_MODEL
+  d-triple-turn-returns                        HOLDS_IN_MODEL
+  d-two-signs                                  HOLDS_IN_MODEL
+  d-return-exists                              HOLDS_IN_MODEL
+  (reading) advances-is-irreflexive            HOLDS_IN_MODEL
+
+model 'separating' (4 signs)
+  ax-advance                                   HOLDS_IN_MODEL
+  ax-stay                                      HOLDS_IN_MODEL
+  ax-triangle                                  HOLDS_IN_MODEL
+  ax-closure-self                              HOLDS_IN_MODEL
+  d-turn-advances                              HOLDS_IN_MODEL
+  d-turn-stays                                 HOLDS_IN_MODEL
+  d-triple-turn-returns                        HOLDS_IN_MODEL
+  d-two-signs                                  HOLDS_IN_MODEL
+  d-return-exists                              HOLDS_IN_MODEL
+  (reading) advances-is-irreflexive            HOLDS_IN_MODEL
+
+model 'collapsed' (1 signs)
+  ax-advance                                   HOLDS_IN_MODEL
+  ax-stay                                      HOLDS_IN_MODEL
+  ax-triangle                                  HOLDS_IN_MODEL
+  ax-closure-self                              HOLDS_IN_MODEL
+  d-turn-advances                              HOLDS_IN_MODEL
+  d-turn-stays                                 HOLDS_IN_MODEL
+  d-triple-turn-returns                        HOLDS_IN_MODEL
+  d-two-signs                                  FAILS_IN_MODEL
+  d-return-exists                              HOLDS_IN_MODEL
+  (reading) advances-is-irreflexive            FAILS_IN_MODEL
+
+AXIOM INDEPENDENCE -- each countermodel fails exactly one axiom
+------------------------------------------------------------------------
+  without-advance                              fails ax-advance
+  without-stay                                 fails ax-stay
+  without-triangle                             fails ax-triangle
+  without-closure-self                         fails ax-closure-self
+
+  Each of the four axioms fails in a structure where the other three
+  hold. No L0 axiom is a consequence of the others.
+
+CONCLUSIVE REFUTATIONS -- one countermodel settles a universal claim
+------------------------------------------------------------------------
+  REFUTED: every sign returns after one turn is not a consequence of the L0 axioms. Countermodel 'minimal' satisfies all four axioms and fails at matter (one turn of this sign does not return to it).
+  REFUTED: two turns suffice for a circuit is not a consequence of the L0 axioms. Countermodel 'minimal' satisfies all four axioms and fails at closure (the two-step orbit does not return to this x).
+  REFUTED: the carrier has at least two members, from the axioms alone is not a consequence of the L0 axioms. Countermodel 'collapsed' satisfies all four axioms and fails at closure (the closure is its own turn, so no second sign is obtained).
+
+  The second is the period. hypermath's ax-box closes an orbit at two
+  steps; this layer closes at three, and a structure satisfying all
+  four axioms here fails the two-step return. That failure is the
+  executable content of the claim that the triangle has three edges.
+
+  The third is load-bearing in a different way. d-two-signs is a FORM
+  derive of Section IV, and the refutation above does not contradict it.
+  The derive rests on the Section VI close of log-advances and
+  not the axioms alone; the countermodel satisfies every axiom and
+  violates that close. nd-two-signs-from-axioms-alone records this.
+
+SECTION V RELATIONS in the minimal model, weakest first
+------------------------------------------------------------------------
+  shares-context                               (closure,closure), (closure,matter), (closure,reading), (matter,closure), (matter,matter), (reading,closure), (reading,reading)
+  same-conclusion                              (closure,closure), (matter,matter), (reading,reading)
+  interderivable                               (closure,closure), (matter,matter), (reading,reading)
+  strength order holds                         HOLDS_IN_MODEL
+
+  The relations narrow as they strengthen, as Section V declares. The
+  gap between shares-context and interderivable is where every
+  nontrivial derivation lives: turn(closure) shares a context with the
+  closure and is not interderivable with it.
+
+  In THIS structure same-conclusion and interderivable have the same
+  extension, so the minimal circuit does not witness the strictness
+  Section V declares between them. The separating structure does:
+    matter / echo                              same-conclusion True, interderivable False
+    strength order holds                       HOLDS_IN_MODEL
+
+SECTION VI CLOSES -- GC-1, the criterion that decides the field
+------------------------------------------------------------------------
+model 'minimal'
+  close-derives-as-shares-context              HOLDS_IN_MODEL
+  close-advances-as-not-interderivable         HOLDS_IN_MODEL
+  close-returns-as-circuit-in-context          HOLDS_IN_MODEL
+
+model 'separating'
+  close-derives-as-shares-context              HOLDS_IN_MODEL
+  close-advances-as-not-interderivable         HOLDS_IN_MODEL
+  close-returns-as-circuit-in-context          HOLDS_IN_MODEL
+
+model 'collapsed'
+  close-derives-as-shares-context              HOLDS_IN_MODEL
+  close-advances-as-not-interderivable         FAILS_IN_MODEL
+  close-returns-as-circuit-in-context          HOLDS_IN_MODEL
+
+  All three opaque predicates of Section II are closed in Section VI of
+  the same file. That is the bar hypermath L0 meets and hyperethics L0
+  does not, and it is the one graduation criterion discharged here.
+
+  The collapsed structure is a model of the axioms that violates a
+  close. The closes say more than the axioms do, and that gap is where
+  d-two-signs lives.
+
+THE GATE
+------------------------------------------------------------------------
+  NOTHING MOVES OUT OF HYPERMATH UNTIL GC-1 AND GC-4 ARE BOTH DISCHARGED.
+  GC-1 is discharged and GC-4 is not, so hypermath Section VIII stays exactly where it is and this package is written beside it.
+
+OPEN OBLIGATIONS -- not discharged by anything above
+------------------------------------------------------------------------
+  GC-2 independence from hypermath L0          OPEN
+      That Sign and Claim are not Form and Prop respelled. This is the bet the repository rests on and no argument for it is offered anywhere. If the triangle needs a Form-like carrier to be stated at all, this is hypermath Section VIII with new spelling and should be archived as that result.
+  GC-3 three registers rather than four        NOT_ESTABLISHED
+      Declared in Section I and used by ax-triangle. A fourth register would change the period without disturbing anything else here, which is itself a sign the number does no derivational work yet.
+  GC-4 closing hypermath's seven executive opaques NOT_ATTEMPTED
+      Syntax, substance, semantics, derives, discharge, definition, form-closure. This is the eventual purpose of the field and it is deliberately not claimed at L0.
+  GC-5 the declare-from / close-as fixed point OPEN
+      Sections V and VI declare each relation from an opaque predicate and close that predicate as the relation. Inherited as a shared open problem with hypermath, which uses the same construction.
+  That this layer is a logic                   NOT_ESTABLISHED
+      There is no connective, no quantifier, no inference rule and no proof object in this package. What is established is a cycle of three registers with a distinguished fixed point.
+
+  One of five graduation criteria is discharged. Four are not, and GC-2
+  is the one on which the existence of this package depends.
+
+WHAT THIS REPORT DOES NOT ESTABLISH
+------------------------------------------------------------------------
+  Model checking confirms nothing universally. A claim shown here as
+  HOLDS_IN_MODEL was checked against finite structures and is not
+  thereby valid. Only the refutations above are conclusive, because a
+  single countermodel settles a universal claim and no number of
+  confirming models settles one. No proof-assistant theorem, no
+  adequacy proof, and no independence result against hypermath exists
+  for this layer.
+PASSED
+tests/test_report.py::test_the_report_never_claims_universal_validity_for_a_checked_claim PASSED
+tests/test_report.py::test_the_report_states_the_confirm_refute_asymmetry PASSED
+tests/test_report.py::test_every_open_obligation_appears_unresolved PASSED
+tests/test_report.py::test_the_report_never_claims_this_layer_is_a_logic PASSED
+tests/test_report.py::test_the_report_states_gc2_as_the_bet_the_package_rests_on PASSED
+tests/test_report.py::test_the_report_states_the_one_of_five_count PASSED
+tests/test_report.py::test_the_report_states_the_gate PASSED
+tests/test_report.py::test_the_report_states_the_period_difference_from_hypermath PASSED
+tests/test_report.py::test_the_report_carries_all_three_conclusive_refutations PASSED
+tests/test_report.py::test_the_report_records_that_d_two_signs_needs_the_close PASSED
+tests/test_triangle.py::test_the_minimal_structure_models_every_axiom PASSED
+tests/test_triangle.py::test_every_derive_holds_in_the_minimal_model PASSED
+tests/test_triangle.py::test_the_axiom_names_match_the_checkers_in_order PASSED
+tests/test_triangle.py::test_turn_is_the_three_cycle PASSED
+tests/test_triangle.py::test_the_period_is_three_and_not_two PASSED
+tests/test_triangle.py::test_a_verdict_has_no_truth_value PASSED
+tests/test_triangle.py::test_a_holding_verdict_may_not_name_a_witness PASSED
+tests/test_triangle.py::test_a_failing_verdict_must_name_a_witness PASSED
+tests/test_triangle.py::test_universal_one_turn_return_is_refuted PASSED
+tests/test_triangle.py::test_the_two_step_return_is_refuted PASSED
+tests/test_triangle.py::test_d_two_signs_is_refuted_from_the_axioms_alone PASSED
+tests/test_triangle.py::test_a_non_model_refutes_nothing PASSED
+tests/test_triangle.py::test_a_refutation_needs_a_failure_to_point_at PASSED
+tests/test_triangle.py::test_advances_is_not_forced_to_be_irreflexive_at_construction PASSED
+tests/test_triangle.py::test_the_circuit_of_every_sign_is_the_whole_carrier PASSED
+tests/test_triangle.py::test_the_circuit_of_the_collapsed_closure_is_itself_alone PASSED
+tests/test_triangle.py::test_turn_must_be_a_total_function PASSED
+tests/test_triangle.py::test_turn_must_land_inside_the_carrier PASSED
+tests/test_triangle.py::test_the_closure_must_be_a_sign PASSED
+tests/test_triangle.py::test_a_relation_may_not_mention_an_unknown_sign PASSED
+tests/test_triangle.py::test_turn_n_rejects_a_negative_count PASSED
+tests/test_triangle.py::test_the_derive_list_is_the_five_of_section_four PASSED
+
+============================ slowest 10 durations =============================
+0.01s call     tests/test_reason_plurality.py::test_exhaustive_complete_tables_match_independent_set_oracle
+0.00s call     tests/test_report.py::test_the_report_runs_clean
+0.00s call     tests/test_report.py::test_the_report_never_claims_universal_validity_for_a_checked_claim
+0.00s call     tests/test_reason_plurality.py::test_monotone_supports_contain_every_actually_necessary_ground
+0.00s call     tests/test_report.py::test_the_report_states_the_one_of_five_count
+0.00s call     tests/test_report.py::test_the_report_never_claims_this_layer_is_a_logic
+0.00s call     tests/test_report.py::test_the_report_states_the_gate
+0.00s call     tests/test_report.py::test_every_open_obligation_appears_unresolved
+0.00s call     tests/test_report.py::test_the_report_carries_all_three_conclusive_refutations
+0.00s call     tests/test_report.py::test_the_report_states_the_confirm_refute_asymmetry
+============================= 82 passed in 0.10s ==============================
