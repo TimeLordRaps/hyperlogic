@@ -21,3 +21,5 @@ or metaphysical certification. PowerShell `Get-Random -Minimum 3 -Maximum 8`
 drew **6** on 2026-09-28. Next rotating audit: checkpoint **7**. No seed
 was supplied; do not redraw to defer the audit. This is this research
 addition's local audit state, not a reset of sibling-repository schedules.
+
+Checkpoint 2 (2026-11-04): refreshed the handoff on branch `codex/autopulse-20261104-1934` from `81987c0`. RPL-001 through RPL-005 were re-read live and no status changed. The base commit `ab6f5de` does not resolve in this repository (OBSERVED). The full suite at this HEAD gives 82 passed, 0 failed, 0 errors, 0 skipped, exit 0, which includes the 18 research tests (OBSERVED from the saved log). No PRNG draw was made. The draw of 6 recorded at checkpoint 1 still sets the next rotating audit at checkpoint 7, which is not yet due. The checkpoint count is INFERRED: this refresh counts as one change-and-check increment.
