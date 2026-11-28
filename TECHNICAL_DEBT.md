@@ -23,3 +23,20 @@ was supplied; do not redraw to defer the audit. This is this research
 addition's local audit state, not a reset of sibling-repository schedules.
 
 Checkpoint 2 (2026-11-04): refreshed the handoff on branch `codex/autopulse-20261104-1934` from `81987c0`. RPL-001 through RPL-005 were re-read live and no status changed. The base commit `ab6f5de` does not resolve in this repository (OBSERVED). The full suite at this HEAD gives 82 passed, 0 failed, 0 errors, 0 skipped, exit 0, which includes the 18 research tests (OBSERVED from the saved log). No PRNG draw was made. The draw of 6 recorded at checkpoint 1 still sets the next rotating audit at checkpoint 7, which is not yet due. The checkpoint count is INFERRED: this refresh counts as one change-and-check increment.
+
+## Closure-leads-in addition (2026-11-28)
+
+This section covers `experiments/lead_in.py`, `tests/test_lead_in.py` and
+[docs/research/CLOSURE_LEADS_IN.md](docs/research/CLOSURE_LEADS_IN.md). The
+addition is outside `src/`, changes no axiom and no graduation status, and
+leaves the thirteen files bound by `validation/source-manifest.json` unchanged.
+The rows above are not touched by it.
+
+| ID | Mechanism or uncertainty | Status | Next gate |
+|---|---|---|---|
+| CLI-001 | `cl-formed` and `cl-lead-in` are candidate clauses held outside `L0_triangle.hm`. The author gave both as guesses. | OPEN | The author's decision to promote. Promotion edits the byte-bound source and needs a new receipt. |
+| CLI-002 | Under lead-in the closure is formed by nothing and every sign derives from it, which is how `hypermath` describes ground. This bears on GC-2. | OPEN | State what still distinguishes the closure from ground, or record that nothing does. |
+| CLI-003 | Promotion would exclude `collapsed_model`, the central object of `P0_shadow_ground.hm`, and `separating_model`, Section V's witness. | OPEN | Decide each structure's standing first. The lead-in structure already witnesses the Section V strictness. |
+| CLI-004 | Built structures read `log-derives` as reachability under `turn`; the canonical structures enter it by hand. | PARTIALLY_GUARDED | Tests show no rejection depends on the reading. `means-less-shares-context` does depend on it. Revisit if the source fixes a reading. |
+| CLI-005 | Meaning as forward reach is not placed among the three relations by any derivation. The survey stops at six signs, and `turn` is the only former. | OPEN | Derive or refute an implication to `same-conclusion` or `interderivable`; decide whether further formers are wanted. |
+| CLI-006 | The hub's Lean port of this field and its parity vectors mirror the canonical structures only. | OPEN | Port after any promotion, not before. |

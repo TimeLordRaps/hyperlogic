@@ -1,0 +1,252 @@
+{
+  "classification": "FRAME",
+  "lead_in": {
+    "cl_formed": "HOLDS_IN_MODEL",
+    "cl_lead_in": "HOLDS_IN_MODEL",
+    "failed_checks": [],
+    "meaning": {
+      "closure": [
+        "closure",
+        "matter",
+        "reading",
+        "shape"
+      ],
+      "matter": [
+        "matter",
+        "reading",
+        "shape"
+      ],
+      "reading": [
+        "matter",
+        "reading",
+        "shape"
+      ],
+      "shape": [
+        "matter",
+        "reading",
+        "shape"
+      ]
+    },
+    "separating_pairs": [
+      [
+        "closure",
+        "shape"
+      ]
+    ],
+    "turn": {
+      "closure": "matter",
+      "matter": "reading",
+      "reading": "shape",
+      "shape": "matter"
+    },
+    "two_turn_return": "FAILS_IN_MODEL"
+  },
+  "not_established": [
+    "that either candidate clause is an axiom of L0_triangle.hm",
+    "any result for structures of more than six signs",
+    "that meaning as forward reach is the fourth rung of a filtration"
+  ],
+  "survey": [
+    {
+      "allowed": false,
+      "circuit": 1,
+      "means_less_pairs": 0,
+      "rejected_by": [
+        "close-advances-as-not-interderivable"
+      ],
+      "separating_pairs": 0,
+      "tail": 0
+    },
+    {
+      "allowed": false,
+      "circuit": 2,
+      "means_less_pairs": 0,
+      "rejected_by": [
+        "close-advances-as-not-interderivable",
+        "strength-order"
+      ],
+      "separating_pairs": 0,
+      "tail": 0
+    },
+    {
+      "allowed": false,
+      "circuit": 1,
+      "means_less_pairs": 1,
+      "rejected_by": [
+        "close-advances-as-not-interderivable"
+      ],
+      "separating_pairs": 1,
+      "tail": 1
+    },
+    {
+      "allowed": true,
+      "circuit": 3,
+      "means_less_pairs": 0,
+      "rejected_by": [],
+      "separating_pairs": 0,
+      "tail": 0
+    },
+    {
+      "allowed": false,
+      "circuit": 2,
+      "means_less_pairs": 2,
+      "rejected_by": [
+        "close-advances-as-not-interderivable",
+        "strength-order"
+      ],
+      "separating_pairs": 1,
+      "tail": 1
+    },
+    {
+      "allowed": false,
+      "circuit": 1,
+      "means_less_pairs": 3,
+      "rejected_by": [
+        "close-advances-as-not-interderivable"
+      ],
+      "separating_pairs": 1,
+      "tail": 2
+    },
+    {
+      "allowed": false,
+      "circuit": 4,
+      "means_less_pairs": 0,
+      "rejected_by": [
+        "close-advances-as-not-interderivable",
+        "strength-order"
+      ],
+      "separating_pairs": 0,
+      "tail": 0
+    },
+    {
+      "allowed": true,
+      "circuit": 3,
+      "means_less_pairs": 3,
+      "rejected_by": [],
+      "separating_pairs": 1,
+      "tail": 1
+    },
+    {
+      "allowed": false,
+      "circuit": 2,
+      "means_less_pairs": 5,
+      "rejected_by": [
+        "close-advances-as-not-interderivable",
+        "strength-order"
+      ],
+      "separating_pairs": 1,
+      "tail": 2
+    },
+    {
+      "allowed": false,
+      "circuit": 1,
+      "means_less_pairs": 6,
+      "rejected_by": [
+        "close-advances-as-not-interderivable"
+      ],
+      "separating_pairs": 1,
+      "tail": 3
+    },
+    {
+      "allowed": true,
+      "circuit": 5,
+      "means_less_pairs": 0,
+      "rejected_by": [],
+      "separating_pairs": 0,
+      "tail": 0
+    },
+    {
+      "allowed": true,
+      "circuit": 4,
+      "means_less_pairs": 4,
+      "rejected_by": [],
+      "separating_pairs": 1,
+      "tail": 1
+    },
+    {
+      "allowed": true,
+      "circuit": 3,
+      "means_less_pairs": 7,
+      "rejected_by": [],
+      "separating_pairs": 1,
+      "tail": 2
+    },
+    {
+      "allowed": false,
+      "circuit": 2,
+      "means_less_pairs": 9,
+      "rejected_by": [
+        "close-advances-as-not-interderivable",
+        "strength-order"
+      ],
+      "separating_pairs": 1,
+      "tail": 3
+    },
+    {
+      "allowed": false,
+      "circuit": 1,
+      "means_less_pairs": 10,
+      "rejected_by": [
+        "close-advances-as-not-interderivable"
+      ],
+      "separating_pairs": 1,
+      "tail": 4
+    },
+    {
+      "allowed": false,
+      "circuit": 6,
+      "means_less_pairs": 0,
+      "rejected_by": [
+        "strength-order"
+      ],
+      "separating_pairs": 0,
+      "tail": 0
+    },
+    {
+      "allowed": true,
+      "circuit": 5,
+      "means_less_pairs": 5,
+      "rejected_by": [],
+      "separating_pairs": 1,
+      "tail": 1
+    },
+    {
+      "allowed": true,
+      "circuit": 4,
+      "means_less_pairs": 9,
+      "rejected_by": [],
+      "separating_pairs": 1,
+      "tail": 2
+    },
+    {
+      "allowed": true,
+      "circuit": 3,
+      "means_less_pairs": 12,
+      "rejected_by": [],
+      "separating_pairs": 1,
+      "tail": 3
+    },
+    {
+      "allowed": false,
+      "circuit": 2,
+      "means_less_pairs": 14,
+      "rejected_by": [
+        "close-advances-as-not-interderivable",
+        "strength-order"
+      ],
+      "separating_pairs": 1,
+      "tail": 4
+    },
+    {
+      "allowed": false,
+      "circuit": 1,
+      "means_less_pairs": 15,
+      "rejected_by": [
+        "close-advances-as-not-interderivable"
+      ],
+      "separating_pairs": 1,
+      "tail": 5
+    }
+  ],
+  "survey_max_signs": 6
+}
